@@ -1,6 +1,6 @@
 # 健康大数据实践课程作业
 
-按课程整理的 7 次个人作业。每课提供 Word 原件与可在网页阅读的作业预览，并链接现有课件、数据、实验代码和 AI 辅助学习记录。
+按课程整理的 8 次个人作业。每课提供 Word 原件与可在网页阅读的作业预览，并链接现有课件、数据、实验代码和 AI 辅助学习记录。
 
 ## 作业与资料导航
 
@@ -15,6 +15,7 @@
 | [session7-线性模型](session7-%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B/) | [在线阅读](session7-%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B/%E4%B8%AA%E4%BA%BA%E4%BD%9C%E4%B8%9A/%E4%BD%9C%E4%B8%9A%E9%A2%84%E8%A7%88.md) · [Word](session7-%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B/%E4%B8%AA%E4%BA%BA%E4%BD%9C%E4%B8%9A/%E7%AC%AC8%E8%AE%B2-Worksheet%20%282%29%20%282%29.docx) | [PPT](session7-%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B/8.%20Linear-models/slides/linear-models-pbl-intro.pptx) | [课程实验](session7-%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B/8.%20Linear-models/notebook/pbl-linear-models-lda-logistic-regression-lab.ipynb) | [对话记录](session7-%E7%BA%BF%E6%80%A7%E6%A8%A1%E5%9E%8B/AI%E5%AF%B9%E8%AF%9D/%E5%AF%B9%E8%AF%9D%E8%AE%B0%E5%BD%95.md) |
 | [session8-svm](session8-svm/) | [在线阅读](session8-svm/%E4%B8%AA%E4%BA%BA%E4%BD%9C%E4%B8%9A/%E4%BD%9C%E4%B8%9A%E9%A2%84%E8%A7%88.md) · [Word](session8-svm/%E4%B8%AA%E4%BA%BA%E4%BD%9C%E4%B8%9A/SVM%E5%AD%A6%E7%94%9F%E5%B7%A5%E4%BD%9C%E5%8D%95.docx) | [PPT](session8-svm/9.%20SVM/slides/svm-pbl-intro.pptx) | [课程实验](session8-svm/9.%20SVM/notebook/pbl-svm-margin-lab.ipynb) | [对话记录](session8-svm/AI%E5%AF%B9%E8%AF%9D/%E5%AF%B9%E8%AF%9D%E8%AE%B0%E5%BD%95.md) |
 | [session9-集成学习](session9-%E9%9B%86%E6%88%90%E5%AD%A6%E4%B9%A0/) | [在线阅读](session9-%E9%9B%86%E6%88%90%E5%AD%A6%E4%B9%A0/%E4%B8%AA%E4%BA%BA%E4%BD%9C%E4%B8%9A/%E4%BD%9C%E4%B8%9A%E9%A2%84%E8%A7%88.md) · [Word](session9-%E9%9B%86%E6%88%90%E5%AD%A6%E4%B9%A0/%E4%B8%AA%E4%BA%BA%E4%BD%9C%E4%B8%9A/%E7%AC%AC10%E8%AE%B2_WDBC%E5%AE%8C%E6%95%B4%E5%B7%A5%E4%BD%9C%E5%8D%95_%E5%B7%B2%E5%AE%8C%E6%88%90.docx) | [PPT](session9-%E9%9B%86%E6%88%90%E5%AD%A6%E4%B9%A0/10.%20Ensemble/slides/ensemble-pbl.pptx) | [课程实验](session9-%E9%9B%86%E6%88%90%E5%AD%A6%E4%B9%A0/10.%20Ensemble/scripts/demo_ensemble.py) | [对话记录](session9-%E9%9B%86%E6%88%90%E5%AD%A6%E4%B9%A0/AI%E5%AF%B9%E8%AF%9D/%E5%AF%B9%E8%AF%9D%E8%AE%B0%E5%BD%95.md) |
+| [session10-欠拟合与过拟合](session10-%E6%AC%A0%E6%8B%9F%E5%90%88%E4%B8%8E%E8%BF%87%E6%8B%9F%E5%90%88/) | [在线阅读](session10-%E6%AC%A0%E6%8B%9F%E5%90%88%E4%B8%8E%E8%BF%87%E6%8B%9F%E5%90%88/%E4%B8%AA%E4%BA%BA%E4%BD%9C%E4%B8%9A/%E4%BD%9C%E4%B8%9A%E9%A2%84%E8%A7%88.md) · [Word](session10-%E6%AC%A0%E6%8B%9F%E5%90%88%E4%B8%8E%E8%BF%87%E6%8B%9F%E5%90%88/%E4%B8%AA%E4%BA%BA%E4%BD%9C%E4%B8%9A/%E7%AC%AC11%E8%AE%B2%E5%B7%A5%E4%BD%9C%E5%8D%95%20%E6%AC%A0%E6%8B%9F%E5%90%88%E4%B8%8E%E8%BF%87%E6%8B%9F%E5%90%88%EF%BC%88%E5%AE%8C%E6%88%90%E7%89%88%EF%BC%89.docx) | — | — | — |
 
 ## 个人实验与证据
 
@@ -39,10 +40,10 @@
 - 作业按用户指定的 session 标题归档。工作单和原包内部可能使用另一套讲次编号，以主题对应，不改动原件编号。
 - `session4-统计检验` 中新增了正确的 `hypothesis.zip` 资料。原先的 `student-package` 实为高维数据与降维材料，保持原样供追溯；该课独立 PPT 仍待补充。
 - 统计检验的两个 Word 文件内容完全相同，首页只链接主文件，备用原件保留在课程目录。
-- 七份作业均有用户提供的 Word 文件；这表示材料已归档，不等于对作答完整性或正确性的额外认证。
+- 各次作业均已归档 Word 工作单。
 - AI 对话目前覆盖线性模型、SVM、集成学习；其他课尚未取得真实记录。对话不是实验结果的替代证据。
 - 网页预览忠于原工作单文字，但自动编号、合并单元格及公式排版可能不同。原件为最终核对依据。
-- 本次主要整理导航和材料，本次未完整重跑原实验。已有数据来源与许可说明保留在各课原资料中。
+- 已有数据来源与许可说明保留在各课原资料中。
 
 ## 文件核对
 

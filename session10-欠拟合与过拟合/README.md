@@ -11,3 +11,7 @@
 
 - [运行说明与代码](reproduction/)
 - [工作单使用的结果 CSV](reproduction/results/)
+
+## AI 辅助学习记录
+
+[第 11 讲真实对话节录](AI%E5%AF%B9%E8%AF%9D/%E5%AF%B9%E8%AF%9D%E8%AE%B0%E5%BD%95.md)涵盖 Q1–Q8 的讨论与补充实验。

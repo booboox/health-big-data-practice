@@ -1,6 +1,6 @@
 # 健康大数据实践课程作业
 
-按课程整理的 8 次个人作业。每课提供 Word 原件与可在网页阅读的作业预览，并链接现有课件、数据、实验代码和 AI 辅助学习记录。
+按课程整理的 9 次个人作业。每课提供 Word 原件与可在网页阅读的作业预览，并链接现有课件、数据、实验代码和 AI 辅助学习记录。
 
 ## 作业与资料导航
 
@@ -16,6 +16,7 @@
 | [session8-svm](session8-svm/) | [在线阅读](session8-svm/%E4%B8%AA%E4%BA%BA%E4%BD%9C%E4%B8%9A/%E4%BD%9C%E4%B8%9A%E9%A2%84%E8%A7%88.md) · [Word](session8-svm/%E4%B8%AA%E4%BA%BA%E4%BD%9C%E4%B8%9A/SVM%E5%AD%A6%E7%94%9F%E5%B7%A5%E4%BD%9C%E5%8D%95.docx) | [PPT](session8-svm/9.%20SVM/slides/svm-pbl-intro.pptx) | [课程实验](session8-svm/9.%20SVM/notebook/pbl-svm-margin-lab.ipynb) | [对话记录](session8-svm/AI%E5%AF%B9%E8%AF%9D/%E5%AF%B9%E8%AF%9D%E8%AE%B0%E5%BD%95.md) |
 | [session9-集成学习](session9-%E9%9B%86%E6%88%90%E5%AD%A6%E4%B9%A0/) | [在线阅读](session9-%E9%9B%86%E6%88%90%E5%AD%A6%E4%B9%A0/%E4%B8%AA%E4%BA%BA%E4%BD%9C%E4%B8%9A/%E4%BD%9C%E4%B8%9A%E9%A2%84%E8%A7%88.md) · [Word](session9-%E9%9B%86%E6%88%90%E5%AD%A6%E4%B9%A0/%E4%B8%AA%E4%BA%BA%E4%BD%9C%E4%B8%9A/%E7%AC%AC10%E8%AE%B2_WDBC%E5%AE%8C%E6%95%B4%E5%B7%A5%E4%BD%9C%E5%8D%95_%E5%B7%B2%E5%AE%8C%E6%88%90.docx) | [PPT](session9-%E9%9B%86%E6%88%90%E5%AD%A6%E4%B9%A0/10.%20Ensemble/slides/ensemble-pbl.pptx) | [课程实验](session9-%E9%9B%86%E6%88%90%E5%AD%A6%E4%B9%A0/10.%20Ensemble/scripts/demo_ensemble.py) | [对话记录](session9-%E9%9B%86%E6%88%90%E5%AD%A6%E4%B9%A0/AI%E5%AF%B9%E8%AF%9D/%E5%AF%B9%E8%AF%9D%E8%AE%B0%E5%BD%95.md) |
 | [session10-欠拟合与过拟合](session10-%E6%AC%A0%E6%8B%9F%E5%90%88%E4%B8%8E%E8%BF%87%E6%8B%9F%E5%90%88/) | [在线阅读](session10-%E6%AC%A0%E6%8B%9F%E5%90%88%E4%B8%8E%E8%BF%87%E6%8B%9F%E5%90%88/%E4%B8%AA%E4%BA%BA%E4%BD%9C%E4%B8%9A/%E4%BD%9C%E4%B8%9A%E9%A2%84%E8%A7%88.md) · [Word](session10-%E6%AC%A0%E6%8B%9F%E5%90%88%E4%B8%8E%E8%BF%87%E6%8B%9F%E5%90%88/%E4%B8%AA%E4%BA%BA%E4%BD%9C%E4%B8%9A/%E7%AC%AC11%E8%AE%B2%E5%B7%A5%E4%BD%9C%E5%8D%95%20%E6%AC%A0%E6%8B%9F%E5%90%88%E4%B8%8E%E8%BF%87%E6%8B%9F%E5%90%88%EF%BC%88%E5%AE%8C%E6%88%90%E7%89%88%EF%BC%89.docx) | — | [复算代码](session10-%E6%AC%A0%E6%8B%9F%E5%90%88%E4%B8%8E%E8%BF%87%E6%8B%9F%E5%90%88/reproduction/) | [对话节录](session10-%E6%AC%A0%E6%8B%9F%E5%90%88%E4%B8%8E%E8%BF%87%E6%8B%9F%E5%90%88/AI%E5%AF%B9%E8%AF%9D/%E5%AF%B9%E8%AF%9D%E8%AE%B0%E5%BD%95.md) |
+| [session11-正则化与验证策略](session11-%E6%AD%A3%E5%88%99%E5%8C%96%E4%B8%8E%E9%AA%8C%E8%AF%81%E7%AD%96%E7%95%A5/) | [在线阅读](session11-%E6%AD%A3%E5%88%99%E5%8C%96%E4%B8%8E%E9%AA%8C%E8%AF%81%E7%AD%96%E7%95%A5/%E4%B8%AA%E4%BA%BA%E4%BD%9C%E4%B8%9A/%E4%BD%9C%E4%B8%9A%E9%A2%84%E8%A7%88.md) · [Word](session11-%E6%AD%A3%E5%88%99%E5%8C%96%E4%B8%8E%E9%AA%8C%E8%AF%81%E7%AD%96%E7%95%A5/%E4%B8%AA%E4%BA%BA%E4%BD%9C%E4%B8%9A/%E7%AC%AC12%E8%AE%B2%E5%B7%A5%E4%BD%9C%E5%8D%95%20%E6%AD%A3%E5%88%99%E5%8C%96%E4%B8%8E%E9%AA%8C%E8%AF%81%E7%AD%96%E7%95%A5%EF%BC%88%E5%AE%8C%E6%88%90%E7%89%88%EF%BC%89.docx) | — | [复算代码与结果](session11-%E6%AD%A3%E5%88%99%E5%8C%96%E4%B8%8E%E9%AA%8C%E8%AF%81%E7%AD%96%E7%95%A5/reproduction/) | — |
 
 ## 个人实验与证据
 

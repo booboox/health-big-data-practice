@@ -1,0 +1,9 @@
+{
+  "lr_intercept": -2.375528008358404,
+  "lr_iterations": 117,
+  "seed": 20261218,
+  "trees": 500,
+  "threshold_LR": 0.44,
+  "threshold_RF": 0.44,
+  "max_manual_score_error": 0.0
+}

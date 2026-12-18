@@ -1,0 +1,5 @@
+model,rule,slots,halogen_slots,halogen_hits,no_halogen_hits,total,hit_rate,hits_low,hits_high
+LR,pooled,129,4,2,107,109,0.8449612403100775,109,109
+LR,proportional,129,41,11,72,83,0.6434108527131783,83,83
+RF,pooled,129,4,2,112,114,0.8837209302325582,114,114
+RF,proportional,129,41,11,84,95,0.7364341085271318,95,95

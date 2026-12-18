@@ -1,4 +1,4 @@
-# Reference environment: CPython 3.12.13. CPU only.
+# Reference environment: CPython 3.11.17. CPU only.
 numpy==2.2.6
 scipy==1.15.3
 pandas==2.2.3

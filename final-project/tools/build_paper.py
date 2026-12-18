@@ -108,7 +108,7 @@ def style_doc(doc):
             p.alignment=A.CENTER;p.keep_with_next=True
             p.space_before=Pt(5);p.space_after=Pt(4)
         if name=="CitationEntry":
-            p.left_indent=Cm(.78);p.first_line_indent=Cm(-.78);p.space_after=Pt(6);p.line_spacing=Pt(14.25)
+            p.left_indent=Cm(.78);p.first_line_indent=Cm(-.78);p.space_after=Pt(9);p.line_spacing=Pt(17)
     foot=sec.footer.paragraphs[0]
     foot.alignment=A.CENTER
     foot.paragraph_format.space_before=Pt(0)
@@ -131,14 +131,15 @@ def build_table(doc,lines,table_id):
     if not all(len(row)==cols for row in matrix):raise ValueError(f"Malformed table {table_id}")
     weights={
        1:[3.5,1.9,1.65,1.75,1.95,2.45,3.3],
-       2:[3.5,1.25,1.2,1.2,1.25,1.95,1.95,1.85,1.85],
-       3:[1.45,1.45,1.05,1.05,1.05,1.15,1.85,1.85,1.85,1.55],
-       4:[2.25,2.15,2.45,2.55,2.55,2.55,2.5],
-       5:[4.05,1.9,2.1,2.65,2.65,2.65],
+       2:[3.2,1.4,1.4,1.4,2.2,2.2,2.2,2.1],
+       3:[4,3,3,3,3],
+       4:[3.6,2.6,2.6,2.6,2.6,2.6],
+       5:[4,3,3,3,3],
        6:[5.2,1.8,2.5,2.5,2.5,2.5],
        7:[2.7,2.85,1.8,2.25,2.85,1.8,2.25],
        8:[2.95,1.6,3.95,3.95,4.06],
     }.get(table_id,[])
+    if cols==3:weights=[3.3,9.6,3.61]
     if len(weights)!=cols:weights=[3.6]+[2]*(cols-1)
     widths=[Cm(WIDTH*v/sum(weights)) for v in weights]
     t=doc.add_table(rows=len(matrix),cols=cols)
@@ -178,7 +179,7 @@ def create(source,dest):
     doc.core_properties.title=lines[0].removeprefix("# ")
     doc.core_properties.author="booboox"
     doc.core_properties.last_modified_by="booboox"
-    doc.core_properties.subject="人工智能与数据科学：生物医药中的方法与实践"
+    doc.core_properties.subject="健康大数据实践"
     doc.core_properties.keywords="易生物降解性, QSAR, 外部验证, 随机森林, 逻辑回归"
     doc.core_properties.comments=""
     references=False
@@ -200,7 +201,7 @@ def create(source,dest):
         elif line.startswith("### "):
             p=doc.add_paragraph(style="Heading 2")
             label(p,line[4:],13,True,SANS)
-            if line.startswith("### B.3"):p.paragraph_format.page_break_before=True
+            if line.startswith(("### B.2","### B.3","### 3.3 ")):p.paragraph_format.page_break_before=True
         elif line.startswith("booboox"):
             p=doc.add_paragraph(style="PaperMeta")
             p.alignment=A.CENTER;p.paragraph_format.keep_with_next=True;p.paragraph_format.space_after=Pt(10)
@@ -232,6 +233,20 @@ def create(source,dest):
             if not lead:p.paragraph_format.first_line_indent=Pt(24)
             if lead:p.paragraph_format.line_spacing=Pt(18.0)
             inline(p,line,11 if lead else 12)
+    if source.stem=="一页读懂研究":
+        section=doc.sections[0]
+        section.page_height=Cm(29.7)
+        section.top_margin=section.bottom_margin=Cm(1.65)
+        section.left_margin=section.right_margin=Cm(2.0)
+        doc.styles["Normal"].paragraph_format.line_spacing=Pt(18)
+        for para in doc.paragraphs:
+            if para.style.name=="Normal":
+                para.paragraph_format.first_line_indent=Pt(0)
+            if para.style.name in ("Title","Heading 1"):
+                for run in para.runs:run.font.color.rgb=RGBColor.from_string("135D62")
+        for run in doc.tables[0].rows[-1].cells[-1].paragraphs[0].runs:
+            run.bold=True
+            run.font.color.rgb=RGBColor.from_string("135D62")
     dest.parent.mkdir(exist_ok=True,parents=True)
     doc.save(dest)
     print("Created",dest.name, "tables",table_id,"figures",len(doc.inline_shapes))

@@ -23,7 +23,7 @@ def pages(path, total):
 
 
 def main():
-    paper = pages(PAPER.with_suffix(".pdf"), 15)
+    paper = pages(PAPER.with_suffix(".pdf"), 17)
     with ZipFile(PAPER) as z:
         source = simple(text(ET.fromstring(z.read("word/document.xml"))))
         links = {e.attrib["Target"] for e in ET.fromstring(z.read("word/_rels/document.xml.rels"))
@@ -35,7 +35,13 @@ def main():
     found = {a.get_object()["/A"].get("/URI") for p in paper for a in p.get("/Annots",[])
              if a.get_object().get("/A")}
     check(found, links, "paper PDF hyperlinks")
-    print(f"PASS  Paper PDF: 15 pages, {len(source):,} non-space characters, {len(links)} hyperlinks.")
+    print(f"PASS  Paper PDF: 17 pages, {len(source):,} non-space characters, {len(links)} hyperlinks.")
+    guide = pages(OUT / "一页读懂研究.pdf", 1)
+    import re
+    guide_text = simple(guide[0].extract_text()).removeprefix("1")
+    md = (OUT.parent / "docs/一页读懂研究.md").read_text(encoding="utf-8")
+    expected = simple("".join(re.sub(r"[#*>|]","",line) for line in md.splitlines() if "---" not in line))
+    check(guide_text,expected,"one-page guide")
     backup = pages(OUT / "易生物降解性_投影备份.pdf", 11)
     with ZipFile(SLIDES) as z:
         for i, page in enumerate(backup,1):

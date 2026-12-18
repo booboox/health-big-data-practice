@@ -4,9 +4,9 @@
 
 ## 课程大作业
 
-[化合物易生物降解性的结构预测与候选物筛选](final-project/) · [在线阅读论文](final-project/docs/paper.md) · [论文 PDF](final-project/submission/易生物降解性预测与候选物筛选.pdf) · [Word](final-project/submission/易生物降解性预测与候选物筛选.docx) · [课堂汇报](final-project/submission/易生物降解性_课堂汇报.pptx)
+[五种机器学习方法能否帮我们选出容易降解的化合物？](final-project/) · [一页读懂](final-project/docs/一页读懂研究.md) · [在线阅读论文](final-project/docs/paper.md) · [论文 PDF](final-project/submission/易生物降解性预测与候选物筛选.pdf) · [Word](final-project/submission/易生物降解性预测与候选物筛选.docx) · [课堂汇报](final-project/submission/易生物降解性_课堂汇报.pptx)
 
-以 1,055 条开发记录和排重后的 647 条外部记录比较逻辑回归与随机森林，分析固定核验名额下的达标数与结构分组遗漏。项目提供原始数据、复现代码、逐行预测和 AI 使用说明。
+用历史数据模拟一次环境健康筛查。假设 647 种化合物只能先测 129 种，随机抽取平均找到约 37 种达标物，五种模型找到 104 至 114 种。项目提供原始数据、代码、逐行结果、模型解释和 AI 使用说明。
 
 ## 作业与资料导航
 

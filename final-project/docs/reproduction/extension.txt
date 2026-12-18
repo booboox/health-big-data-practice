@@ -1,0 +1,14 @@
+Fri Dec 18 16:47:04 UTC 2026
+No broken requirements found.
+1.7.2 3.0.5
+97a7652e1d16e19de1006690eeb4d8c036e1982bb6a3ab2fa76c7af76a7e87e9  src/extension.py
+95273228cfe9972a879a7a0d7c8edcddcc8dbdfed066ecdd6f93a88584232266  src/data.py
+dd3ca64bdfb09731d3f673fa73303cd5534e3ff68a0093dedfea607b2062d5a7  src/models.py
+Unique groups: 1052 354 698
+Max TreeSHAP residual: 3.466615453362465e-06
+Completed five models with 41 features
+Completed five models with 5 features
+Completed five models with 10 features
+Completed five models with 20 features
+Complete
+Fri Dec 18 16:48:32 UTC 2026

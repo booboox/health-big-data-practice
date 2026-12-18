@@ -51,24 +51,19 @@ def expected_tables():
         all_rows, halo = counts[cohort, "all"], counts[cohort, "nX>0"]
         ret[0].append([f'{int(all_rows["n"]):,}', all_rows["rb"], all_rows["nrb"],
                        pct(all_rows["prev"]), halo["n"], halo["rb"]])
-    for j, scenarios, fields in (
-        (1, ("oof", "structure_oof"), ("precision","recall","f1","ap")),
-        (2, ("external_clean","external_dev_threshold"), ("precision","recall","specificity","f1")),
-    ):
-        for scenario in scenarios:
-            for model in MODELS:
-                r = metrics[scenario, model]
-                values = [r[f] for f in ("tp","fp","fn","tn")] + [three(r[f]) for f in fields]
-                if j == 2:
-                    values.insert(0, format(float(r["threshold"]),".2f"))
-                ret[j].append(values)
-    for level in ("10","20","30","50"):
-        a,b = [budget[level,m] for m in MODELS]
-        ret[3].append([a["k"],format(float(a["random_mean"]),".1f"),a["hits"],b["hits"],
-                       pct(a["recall"]),pct(b["recall"])])
-    for label in ("nX=0","nX>0","similarity<0.50","similarity>=0.50"):
-        a,b = [sub[label,m] for m in MODELS]
-        ret[4].append([a["n"],a["positives"],a["tp"],b["tp"],pct(b["recall"])])
+    five = index("extension/metrics","stage","model","k")
+    names = ["LR","DT","SVM","RF","XGB"]
+    for model in names:
+        a,b = [five[stage,model,"41"] for stage in ["oof","external"]]
+        ret[1].append([a[k] for k in ["tp","fp","fn"]]+
+                      [three(a[k]) for k in ["accuracy","precision","recall","f1"]])
+        ret[2].append([three(five["external",model,k]["f1"]) for k in ["5","10","20","41"]])
+        ret[3].append([three(b[k]) for k in ["accuracy","precision","recall","f1","auc"]])
+    screening = index("extension/budget","model","k")
+    levels = ["64","129","194","323"]
+    ret[4].append([format(float(screening["LR",k]["random_mean"]),".1f") for k in levels])
+    for model in names:
+        ret[4].append([screening[model,k]["hits"] for k in levels])
     for scenario in ("external_raw","external_structure_only","external_clean",
                      "external_dedup_train","similarity<0.70"):
         a,b = [(sub if scenario.startswith("sim") else metrics)[scenario,m] for m in MODELS]
@@ -111,20 +106,22 @@ def check_paper():
     before, after = s.split("## 参考文献")
     numbers = sorted(set(int(a) for item in re.findall(r"\[([0-9,]+)\]",before)
                          for a in item.split(",")))
-    check(numbers,list(range(1,15)),"citation numbers")
+    check(numbers,list(range(1,19)),"citation numbers")
     dois = re.findall(r"\]\((https://doi.org/[^\s]+)\)",after)
-    check(len(set(dois)),14,"DOI count")
+    check(len(set(dois)),18,"DOI count")
     prose = "".join(line for line in before.split("## 1 引言")[1].splitlines()
                     if not line.startswith(("#","*","!","|",">")))
     chars = len(re.findall("[一-鿿]",prose))
     assert 5000 <= chars <= 8000
     with ZipFile(PAPER) as z:
         root = ET.fromstring(z.read("word/document.xml"))
+        assert "健康大数据实践" in text(root)
+        assert "健康大数据实践" in z.read("docProps/core.xml").decode()
         check(doc_tables(root),tables,"DOCX and Markdown")
         media = [name for name in z.namelist() if name.startswith("word/media/")]
         check(len(media),4,"figure count")
         check({z.read(name) for name in media},
-              {p.read_bytes() for p in (ROOT/"figures").glob("*.png")},"figure content")
+              {(ROOT/"docs"/p).read_bytes() for p in re.findall(r"!\[.*?\]\((.*?)\)",s)},"figure content")
         urls = {n.attrib.get("Target") for n in ET.fromstring(z.read("word/_rels/document.xml.rels"))}
         assert set(dois) <= urls
         simple = lambda t: re.sub(r"\s+", "", t)
@@ -136,17 +133,16 @@ def check_paper():
             line = line.lstrip("#> ").replace("**","")
             if simple(line) not in body_text:
                 raise ValueError(f"Missing DOCX text: {line[:70]}")
-    print(f"PASS  {chars} Chinese characters in main prose. Word, 8 tables, 4 figures, 14 DOIs.")
+    print(f"PASS  {chars} Chinese characters in main prose. Word, 8 tables, 4 figures, 18 DOIs.")
 
 
 def check_slides():
-    metrics = index("metrics","scenario","model")
-    budget = index("budget","budget_pct","model")
-    levels = ["10","20","30","50"]
+    metrics = index("extension/metrics","stage","model","k")
+    budget = index("extension/budget","model","k")
+    models = ["LR","DT","SVM","RF","XGB"]
     expected = [
-        [[metrics["external_clean",m][k] for k in ("fp","fn")] for m in MODELS],
-        [[budget[k,"LR"]["random_mean"] for k in levels]] +
-        [[budget[k,m]["hits"] for k in levels] for m in MODELS],
+        [[metrics["external",m,"41"][k] for k in ("fp","fn")] for m in ("RF","XGB")],
+        [[budget["LR","129"]["random_mean"]]+[budget[m,"129"]["hits"] for m in ("DT","LR","XGB","SVM","RF")]],
     ]
     with ZipFile(SLIDES) as z:
         assert z.testzip() is None
@@ -155,6 +151,19 @@ def check_slides():
         for i in range(1,12):
             note = text(ET.fromstring(z.read(f"ppt/notesSlides/notesSlide{i}.xml")))
             assert len(note)>100 and "Sources" in note
+        def table(i):
+            return doc_tables(ET.fromstring(z.read(f"ppt/slides/slide{i}.xml")))[0][1:]
+        assert "健康大数据实践" in text(ET.fromstring(z.read("ppt/slides/slide1.xml")))
+        check([r[1:] for r in table(7)],expected_tables()[2],"slide 7")
+        for row,m in zip(table(5),models):
+            a,b = [metrics[stage,m,"41"] for stage in ("oof","external")]
+            check(row[1:],[three(a["f1"]),three(b["f1"])]+
+                  [pct(b[f]) for f in ["accuracy","precision","recall"]],"slide 5")
+        cases=index("external_clean","id")
+        for row in table(9):
+            r=cases[row[0],]
+            check(row[1:],[r["RF_rank"],three(r["RF"]),"入选" if int(r["RF_rank"])<=129 else "落选",
+                         "达标" if int(r["y"]) else "未达标"],"slide 9")
         native = [i for i in range(1,12)
                   if doc_tables(ET.fromstring(z.read(f"ppt/slides/slide{i}.xml")))]
         check(native,[3,4,5,7,9],"slides with editable tables")

@@ -28,6 +28,7 @@ python3 -m pip check
 python3 -m src.fetch
 python3 -m pytest -q tests
 python3 -u -m src.analysis --jobs "${JOBS:-2}" --out "$target/results"
+python3 -u -m src.extension --server-fit --out "$target/results/extension"
 python3 -m src.explore --results "$target/results"
 python3 verify.py --results "$target/results"
 python3 -m src.figures --results "$target/results" --out "$target/figures"

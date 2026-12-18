@@ -1,0 +1,7 @@
+data/biodeg.csv -text
+*.pdf binary
+*.pptx binary
+*.docx binary
+*.png binary
+*.zip binary
+*.py text eol=lf

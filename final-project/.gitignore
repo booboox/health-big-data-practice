@@ -1,0 +1,12 @@
+.DS_Store
+.venv/
+.build/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+.~*
+~$*
+data/cache/
+.uv-cache/
+.mplconfig/

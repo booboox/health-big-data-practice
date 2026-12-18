@@ -111,6 +111,81 @@ def check_scores(rows,labels,key,summary):
         same(val,summary[name],f'{summary["scenario"]}/{key}/{name}')
 
 
+def check_details(tab, clean, exty, metrics, ext):
+    """Recount the subgroup, calibration and allocation tables using ordinary lists."""
+    raw={f"E{i:04d}":x for i,(_,x) in enumerate(ext,1)}
+    for row in clean:
+        same(raw[row["id"]][-1],row["nX"],"halogen descriptor")
+    for row in tab("joint_calls.csv"):
+        key=tuple(int(row[k]) for k in ("y","LR","RF"))
+        same(sum((int(r["y"]),int(r["LR_call"]),int(r["RF_call"]))==key for r in clean),
+             row["n"],"joint classification")
+    for row in tab("selection_overlap.csv"):
+        rows=[r for r in clean if all(int(row[m+"_selected"])==(int(r[m+"_rank"])<=129)
+                                      for m in MODELS)]
+        same(len(rows),row["n"],"intersection")
+        same(sum(int(r["y"]) for r in rows),row["rb"],"intersection hits")
+    for row in tab("calibration.csv"):
+        lo,hi=float(row["lower"]),float(row["upper"])
+        m=row["model"]
+        rows=[r for r in clean if lo<=float(r[m]) and (float(r[m])<hi or hi==1)]
+        same(len(rows),row["n"])
+        npos=sum(int(r["y"]) for r in rows)
+        same(npos,row["positives"]);same(npos/len(rows),row["observed"])
+        same(sum(float(r[m]) for r in rows)/len(rows),row["mean_score"])
+    for row in tab("subgroups.csv"):
+        label=row["scenario"]
+        if label.startswith("nX"):
+            subset=[r for r in clean if (int(r["nX"])>0)==(label=="nX>0")]
+        elif label.startswith("similarity"):
+            limit=float(label[-4:])
+            subset=[r for r in clean if (float(r["max_similarity"])<limit)==("<" in label)]
+        else:
+            require(label in ("outside_range","within_range"),"unknown subset")
+            subset=[r for r in clean if (r["outside_range"]=="True")==(label=="outside_range")]
+        check_scores(subset,exty,row["model"],row)
+    for row in tab("exploratory_quota.csv"):
+        m=row["model"]
+        ordered=sorted(clean,key=lambda r:int(r[m+"_rank"]))
+        k=len(ordered)//5
+        halo=[r for r in ordered if int(r["nX"])]
+        rest=[r for r in ordered if not int(r["nX"])]
+        h=round(k*len(halo)/len(ordered))
+        take=ordered[:k] if row["rule"]=="pooled" else halo[:h]+rest[:k-h]
+        chosen=[r for r in take if int(r["nX"])]
+        pos=sum(int(r["y"]) for r in take)
+        hits=sum(int(r["y"]) for r in chosen)
+        same(k,row["slots"]);same(pos,row["total"]);same(hits,row["halogen_hits"])
+        same(pos-hits,row["no_halogen_hits"]);same(len(chosen),row["halogen_slots"])
+        same(pos/k,row["hit_rate"])
+    for row in tab("exploratory_selection.csv"):
+        m=row["model"]
+        filtered={"overall":lambda r:True,"halogen_quota":lambda r:int(r["nX"])>0,
+                  "no_halogen_quota":lambda r:int(r["nX"])==0,
+                  "sim_below_0.70":lambda r:float(r["max_similarity"])<.70}
+        subset=[r for r in clean if filtered[row["scenario"]](r)]
+        take=sorted(subset,key=lambda r:int(r[m+"_rank"]))[:int(row["k"])]
+        same(len(subset),row["n"]);same(sum(int(r["y"]) for r in take),row["hits"])
+        same(sum(int(r["y"]) for r in subset),row["rb"])
+    # Point estimates and denominators for all three uncertainty schemes.
+    quota={r["model"]:r for r in tab("budget.csv") if r["budget_pct"]=="20"}
+    results=tab("intervals.csv")
+    require(len(results)==60 and len({(r["model"],r["method"],r["metric"])
+                                     for r in results})==60,"interval table incomplete")
+    for row in results:
+        met=row["metric"]
+        same(row["B"],1000 if row["method"]=="refit" else 10000)
+        values={}
+        for m in MODELS:
+            if met in ("hits20","precision20"):
+                values[m]=float(quota[m][met[:-2]])
+            else:
+                values[m]=float(metrics["external_clean",m][met])
+        values["RF-LR"]=values["RF"]-values["LR"]
+        same(values[row["model"]],row["estimate"],"resampling estimate")
+        require(float(row["low"])<=float(row["median"])<=float(row["high"]),"percentile order")
+
+
 def verify(path):
     devy,exty,dev,ext=source()
     tab=lambda name:read(path/name)
@@ -190,8 +265,14 @@ def verify(path):
             same(k,entry["k"]);same(n,entry["hits"]);same(n/k,entry["precision"])
             same(n/185,entry["recall"]);same(k*185/647,entry["random_mean"])
             require(int(entry["hits_low"])<=n<=int(entry["hits_high"]),"tie bound")
+    check_details(tab,clean,exty,metrics,ext)
     boots=tab("refit_replicates.csv")
     require(len(boots)==1000,"bootstrap size")
+    for b in boots:
+        for key in b:
+            if key.startswith("diff_"):
+                metric=key[5:]
+                same(b[key],float(b["RF_"+metric])-float(b["LR_"+metric]),"replicate pair")
     for row in tab("intervals.csv"):
         if row["method"]!="refit":
             continue
@@ -202,6 +283,7 @@ def verify(path):
         same(q[-1],row["high"],"bootstrap upper limit")
     print("PASS  Raw hashes, 43,255 features, 1,055 development labels, 670 external labels")
     print("PASS  647 external records, 20 grouped splits, thresholds, F1, AP, AUC, Brier")
+    print("PASS  Subgroups, calibration, overlap, quota decisions and all 60 point estimates")
     print("PASS  Ranked prefixes, budget counts and 1,000 refit replicate intervals")
     for m in MODELS:
         r=metrics["external_clean",m]

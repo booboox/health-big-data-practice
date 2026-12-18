@@ -1,0 +1,37 @@
+Fri Dec 18 09:35:17 UTC 2026
+Python 3.11.17
+No broken requirements found.
+[Parallel(n_jobs=2)]: Using backend LokyBackend with 2 concurrent workers.
+[Parallel(n_jobs=2)]: Done  14 tasks      | elapsed:  2.1min
+[Parallel(n_jobs=2)]: Done  21 out of  21 | elapsed:  3.2min finished
+[Parallel(n_jobs=2)]: Using backend LokyBackend with 2 concurrent workers.
+[Parallel(n_jobs=2)]: Done  14 tasks      | elapsed:   29.8s
+[Parallel(n_jobs=2)]: Done  68 tasks      | elapsed:  2.3min
+[Parallel(n_jobs=2)]: Done 158 tasks      | elapsed:  5.2min
+[Parallel(n_jobs=2)]: Done 284 tasks      | elapsed:  9.2min
+[Parallel(n_jobs=2)]: Done 446 tasks      | elapsed: 14.3min
+[Parallel(n_jobs=2)]: Done 644 tasks      | elapsed: 20.4min
+[Parallel(n_jobs=2)]: Done 878 tasks      | elapsed: 27.9min
+[Parallel(n_jobs=2)]: Done 1000 out of 1000 | elapsed: 31.4min finished
+Validation rows: 647 RB: 185 development thresholds: [0.44, 0.44]
+               scenario    model  tp  fp  fn  tn       f1       ap
+                    oof       LR 287  64  69 635 0.811881 0.870248
+                    oof       RF 275  49  81 650 0.808824 0.895068
+          structure_oof       LR 280  66  76 633 0.797721 0.875923
+          structure_oof       RF 265  51  91 648 0.788690 0.889143
+              dedup_oof       LR 285  64  69 634 0.810811 0.868465
+              dedup_oof       RF 272  50  82 648 0.804734 0.896707
+                    oof majority   0   0 356 699 0.000000 0.335381
+           external_raw       LR 139  35  52 444 0.761644 0.788552
+           external_raw       RF 144  26  47 453 0.797784 0.839426
+external_structure_only       LR 136  33  50 436 0.766197 0.791193
+external_structure_only       RF 139  24  47 445 0.796562 0.855345
+         external_clean       LR 135  33  50 429 0.764873 0.788989
+         external_clean       RF 138  24  47 438 0.795389 0.854649
+ external_dev_threshold       LR 141  40  44 422 0.770492 0.788989
+ external_dev_threshold       RF 143  31  42 431 0.796657 0.854649
+   external_dedup_train       LR 134  33  51 429 0.761364 0.788947
+   external_dedup_train       RF 140  24  45 438 0.802292 0.854559
+         external_clean majority   0   0 185 462 0.000000 0.285935
+Done. See results
+Fri Dec 18 10:10:50 UTC 2026

@@ -1,0 +1,15 @@
+No broken requirements found.
+Verified biodeg.csv
+Verified ijerph-17-09322-s001.zip
+.............                                                            [100%]
+13 passed in 5.55s
+PASS  Raw hashes, 43,255 features, 1,055 development labels, 670 external labels
+PASS  647 external records, 20 grouped splits, thresholds, F1, AP, AUC, Brier
+PASS  Subgroups, calibration, overlap, quota decisions and all 60 point estimates
+PASS  Ranked prefixes, budget counts and 1,000 refit replicate intervals
+LR  TP 135  FP 33  FN 50  TN 429  F1 0.7649
+RF  TP 138  FP 24  FN 47  TN 438  F1 0.7954
+PASS  fixed: 647 units, 10,000 draws, 21 intervals and medians.
+PASS  cluster: 544 units, 10,000 draws, 18 intervals and medians.
+Four figures written to .build/qa/figures (English).
+audit completed

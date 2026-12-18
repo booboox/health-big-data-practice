@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>易生物降解性预测 · 复核名额与阈值</title>
+<style>
+:root{color-scheme:light dark;--ink:#142f44;--muted:#50657a;--paper:#fbfcfc;--line:#d6e0e7;--faint:#e9eff3;--lr:#295587;--rf:#007567;--rand:#748697;--btn:#eff4f6;--series:var(--ink);font:16px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+@media(prefers-color-scheme:dark){:root{--ink:#e8f3ff;--muted:#adc3d5;--paper:#121f2c;--line:#3a5065;--faint:#24384c;--lr:#95bdf4;--rf:#62d5c7;--rand:#a0aebf;--btn:#203548}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:1040px;margin:auto;padding:36px clamp(16px,4vw,45px) 28px}
+h1,h2,p{margin:0}h1{font-size:clamp(22px,4vw,32px);line-height:1.35;letter-spacing:.01em}h2{font-size:21px;line-height:1.45}p{color:var(--muted);font-size:15px;margin-top:6px}header span{font-size:13px;color:var(--rf);font-weight:700;letter-spacing:.045em;display:block;margin-bottom:8px}
+section{border-top:1px solid var(--line);padding-top:23px;margin-top:24px}
+.control,.choices,.setter,.label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.control{justify-content:space-between;row-gap:16px;margin:17px 0 14px}
+.setter{flex:1;min-width:min(300px,100%)}.setter label{display:flex;align-items:baseline;gap:8px;font-weight:600;white-space:nowrap}
+output{font-size:22px;min-width:3ch;text-align:right;color:var(--rf)}input[type=range]{flex:1;min-width:105px;accent-color:var(--rf);height:29px;margin:0}
+button{color:var(--ink);background:var(--btn);border:1px solid var(--line);font:inherit;line-height:1.3;font-size:14px;min-height:36px;min-width:45px;padding:6px 12px;border-radius:6px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.label{font-size:15px;gap:7px;width:fit-content}.label input{width:18px;height:18px;margin:0;accent-color:var(--rf)}
+.lr{--series:var(--lr)}.rf{--series:var(--rf)}.rand{--series:var(--rand)}
+table{border-collapse:collapse;width:100%;font-size:16px;margin-top:10px}
+td,th{text-align:right;white-space:nowrap;padding:9px 8px;border-bottom:1px solid var(--line)}
+thead th{font-size:14px;font-weight:500;color:var(--muted)}th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}tbody th{color:var(--series);font-weight:650}
+td.barcell{width:42%;padding:0 14px 0 22px}.track{display:block;background:var(--faint);height:13px}
+.track i{display:block;height:100%;background:var(--series)}
+.detail{font-size:14px;color:var(--muted);margin-top:10px}strong{color:var(--ink);font-weight:650}
+#finding{font-size:16px;color:var(--ink);margin-top:12px}footer{border-top:1px solid var(--line);margin-top:22px;padding-top:13px}
+footer p{font-size:13px;margin:0}details{font-size:14px;color:var(--muted);margin-top:12px}summary{color:var(--ink);cursor:pointer}
+@media(max-width:740px){main{padding-top:20px}.control{display:block}.choices{margin-top:9px;gap:5px}td.barcell,th.barcell{display:none}td,th{padding:7px 4px}table{font-size:14px}thead th{font-size:13px}h2{font-size:19px}}
+@media(max-width:510px){table,thead th{font-size:12px}button{padding:7px 9px}.opt{display:none}td,th{padding:8px 2px}.label{font-size:14px}.detail{font-size:13px}#finding{font-size:15px}}
+@media(pointer:coarse){button,.label,input[type=range]{min-height:44px}}
+</style>
+</head>
+<body>
+<main id="rb-check">
+<header>
+<span>定量构效关系研究　/　外部验证</span>
+<h1>先测哪些化合物，能找到多少达标样本？</h1>
+<p>647 条外部记录中，185 条达标，462 条未达标。以下两项复算共用同一批模型得分。</p>
+</header>
+<noscript>请在启用 JavaScript 的浏览器中打开本文件。</noscript>
+<section aria-labelledby="heading-k">
+<h2 id="heading-k">给定名额，按得分选取候选物</h2>
+<div class="control">
+<div class="setter">
+<label for="k">核验名额 <output id="show-k" for="k">129</output> 条</label>
+<input id="k" type="range" min="1" max="647" step="1" value="129">
+</div>
+<div class="choices" aria-label="论文中的名额比例">
+<button type="button" data-k="64">10%</button><button type="button" data-k="129">20%</button><button type="button" data-k="194">30%</button><button type="button" data-k="323">50%</button>
+</div></div>
+<label class="label"><input id="quota" type="checkbox">按候选物数量给含卤和无卤组分配名额</label>
+<table aria-label="给定名额的实际筛选结果">
+<thead><tr><th>排序方式</th><th class="barcell">达标数 / 185</th><th>达标数</th><th>命中率</th><th>覆盖率</th><th>含卤达标</th></tr></thead>
+<tbody id="budget"></tbody>
+</table>
+<p id="finding" aria-live="polite"></p>
+<p class="detail" id="allocation"></p>
+<details><summary>两个比例的分母有什么区别？</summary><p>命中率以实际核验名额为分母，覆盖率以 185 条达标记录为分母。随机期望采用全体简单随机抽取，作为固定的参照。含卤达标数来自 17 条含卤达标记录。配额按名额 × 205 / 647 四舍五入，属于探索性比较。</p></details>
+</section>
+<section aria-labelledby="heading-t">
+<h2 id="heading-t">给定阈值，检查误报和漏报</h2>
+<p>得分达到阈值就预测为达标。改变阈值会改变预测为达标的数量，上方的名额不受影响。</p>
+<div class="control">
+<div class="setter"><label for="threshold">分类阈值 <output for="threshold" id="show-t">0.50</output></label>
+<input type="range" min="0" max="100" value="50" step="1" id="threshold"></div>
+<div class="choices"><button type="button" data-t="50">主阈值 0.50</button><button type="button" data-t="44">开发集选定 0.44</button></div>
+</div>
+<table aria-label="同一阈值下两种模型的混淆计数和分类指标">
+<thead><tr><th>分类器</th><th>检出</th><th>误报</th><th>漏报</th><th class="opt">正确排除</th><th class="opt">精确率</th><th class="opt">召回率</th><th>F1</th></tr></thead>
+<tbody id="classification"></tbody>
+</table>
+<p class="detail" id="diagnosis" aria-live="polite"></p>
+<details><summary>怎样复算 F1？</summary><p>检出数为预测达标且实际达标的数量。F1 = 2 × 检出数 ÷ (2 × 检出数 + 误报数 + 漏报数)。若没有预测为达标的记录，精确率无定义，表中记作“—”。</p></details>
+</section>
+<footer><p>复核数据来自 results/external_clean.csv。页面在离线状态下只对已有预测进行统计，排序沿用已保存的同分处理顺序。非预设名额、阈值与分组配额均为事后演示，不能用于选择测试集最优参数。</p></footer>
+</main>
+<script>
+"use strict";
+// Each row contains the observed label, halogen flag, LR and RF scores, LR and RF ranks.
+const sample=__SCORES__;
+const N=sample.length, positives=sample.reduce((s,r)=>s+r[0],0), halo=sample.filter(r=>r[1]).length;
+const classifiers=[["逻辑回归","lr",2],["随机森林","rf",3]];
+const el=id=>document.getElementById(id);
+const total=rs=>rs.reduce((s,r)=>s+r[0],0);
+const pct=x=>(100*x).toFixed(1)+"%";
+function analyzeBudget(data, scoreIndex, k, quota){
+  const ordered=data.slice().sort((a,b)=>a[scoreIndex+2]-b[scoreIndex+2]);
+  const nHal=Math.round(k*halo/N);
+  const chosen=quota ? ordered.filter(r=>r[1]).slice(0,nHal).concat(ordered.filter(r=>!r[1]).slice(0,k-nHal)) : ordered.slice(0,k);
+  const subset=chosen.filter(r=>r[1]);
+  return {hits:total(chosen),size:chosen.length,hal:subset.length,halHit:total(subset)};
+}
+function classify(data,scoreIndex,v){
+  let tp=0,fp=0,fn=0,tn=0,halHit=0;
+  for(const r of data){
+    if(r[scoreIndex]>=v){
+      if(r[0]){tp++;if(r[1])halHit++}else fp++;
+    } else if(r[0])fn++;else tn++;
+  }
+  return {tp,fp,fn,tn,halHit,f1:2*tp/(2*tp+fp+fn)};
+}
+function updateButtons(key,value){
+  for(const b of document.querySelectorAll("[data-"+key+"]"))b.setAttribute("aria-pressed",String(Number(b.dataset[key])===value));
+}
+function showBudget(){
+  const k=Number(el("k").value), quota=el("quota").checked, expected=k*positives/N;
+  el("show-k").textContent=k;
+  updateButtons("k",k);
+  const q=classifiers.map(m=>analyzeBudget(sample,m[2],k,quota));
+  const rows=[...q,{hits:expected,halHit:k*17/N}];
+  const names=[...classifiers,["随机期望","rand"]];
+  el("budget").innerHTML=rows.map((r,i)=>{
+    const hits=i===2?r.hits.toFixed(1):r.hits;
+    const hh=i===2?r.halHit.toFixed(1):r.halHit;
+    return '<tr class="'+names[i][1]+'"><th scope="row">'+names[i][0]+'</th><td class="barcell"><span class="track"><i style="width:'+pct(r.hits/positives)+'"></i></span></td><td><strong>'+hits+'</strong></td><td>'+pct(r.hits/k)+'</td><td>'+pct(r.hits/positives)+'</td><td>'+hh+'</td></tr>';
+  }).join("");
+  const delta=q[1].hits-q[0].hits;
+  el("finding").textContent=delta===0?"两个模型的达标数相同。":(delta>0?"随机森林":"逻辑回归")+"多找到 "+Math.abs(delta)+" 条达标记录。";
+  el("allocation").textContent=(quota?"按比例分配后，两种模型各选入 "+q[0].hal+" 条含卤记录。":"统一排序时，逻辑回归和随机森林分别选入 "+q[0].hal+" 条和 "+q[1].hal+" 条含卤记录。")+"两种名单各有 "+(positives-q[0].hits)+" 条和 "+(positives-q[1].hits)+" 条达标记录未入选。";
+}
+function showThreshold(){
+  const t=Number(el("threshold").value),v=t/100;
+  el("show-t").textContent=v.toFixed(2);
+  el("threshold").setAttribute("aria-valuetext",v.toFixed(2));
+  updateButtons("t",t);
+  const q=classifiers.map(m=>classify(sample,m[2],v));
+  el("classification").innerHTML=q.map((r,i)=>{
+    const precision=r.tp+r.fp?pct(r.tp/(r.tp+r.fp)):"—";
+    return '<tr class="'+classifiers[i][1]+'"><th scope="row">'+classifiers[i][0]+'</th><td>'+r.tp+'</td><td>'+r.fp+'</td><td>'+r.fn+'</td><td class="opt">'+r.tn+'</td><td class="opt">'+precision+'</td><td class="opt">'+pct(r.tp/positives)+'</td><td><strong>'+r.f1.toFixed(3)+'</strong></td></tr>';
+  }).join("");
+  el("diagnosis").textContent="逻辑回归判为达标 "+(q[0].tp+q[0].fp)+" 条，随机森林判为达标 "+(q[1].tp+q[1].fp)+" 条。17 条含卤达标记录中，两者分别检出 "+q[0].halHit+" 条和 "+q[1].halHit+" 条。";
+}
+el("k").addEventListener("input",showBudget);
+el("quota").addEventListener("change",showBudget);
+el("threshold").addEventListener("input",showThreshold);
+for(const b of document.querySelectorAll("[data-k]"))b.addEventListener("click",()=>{el("k").value=b.dataset.k;showBudget()});
+for(const b of document.querySelectorAll("[data-t]"))b.addEventListener("click",()=>{el("threshold").value=b.dataset.t;showThreshold()});
+showBudget();
+showThreshold();
+</script>
+</body>
+</html>
